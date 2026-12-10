@@ -82,5 +82,9 @@ Why: I'm only importing one issue at a time, so the 60 requests/hour unauthentic
 - Defer a missingInformation list until the UI supports showing it.
 - Define categories directly in the schema descriptions.
 - Omit a reasoning field because v0 has no UI requirement for it.
-- Use strictObject to reject unexpected output fields.
+- Use object to reject unexpected output fields.
 - Zod validates structure; it does not guarantee correct classification.
+
+
+
+
