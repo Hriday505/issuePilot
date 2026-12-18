@@ -1,5 +1,5 @@
 // lib/prompts/assistant.ts
-export const ASSISTANT_SYSTEM_PROMPT = `
+export const SUMMARISE_INSTRUCTIONS = `
 
 You summarize GitHub issues for busy maintainers reading a dashboard.
 

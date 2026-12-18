@@ -4,6 +4,7 @@ import { primaryModel } from "./model";
 import { z } from "zod";
 import { Result } from "@/lib/result";
 import { formatIssue } from "./format-issue";
+import { CLASSIFY_INSTRUCTIONS } from "./prompt/classify";
 
 export const classificationSchema = z.object({
   category: z
@@ -65,6 +66,7 @@ export async function classifyIssue(issue: {
   try {
     const result = await generateText({
       model: primaryModel,
+      instructions: CLASSIFY_INSTRUCTIONS,
       prompt: formatIssue(issue),
       output: Output.object({ schema: classificationSchema }),
       maxRetries: 1,
