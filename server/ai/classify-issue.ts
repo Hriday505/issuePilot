@@ -4,6 +4,7 @@ import { primaryModel } from "./model";
 import { z } from "zod";
 import { Result } from "@/lib/result";
 import { formatIssue } from "./format-issue";
+import { CLASSIFY_INSTRUCTIONS } from "./prompt/classify";
 
 export const classificationSchema = z.object({
   category: z
@@ -12,7 +13,7 @@ export const classificationSchema = z.object({
       "bug: existing behavior fails or differs from expected behavior. " +
         "feature: requests new functionality or an enhancement. " +
         "question: asks for help, clarification, or usage guidance. " +
-        "documentation: reports missing, incorrect, or unclear documentation. " +
+        "docs: reports missing, incorrect, or unclear documentation. " +
         "other: none of these categories fit, or the intent is unclear.",
     ),
 
@@ -65,6 +66,7 @@ export async function classifyIssue(issue: {
   try {
     const result = await generateText({
       model: primaryModel,
+      instructions: CLASSIFY_INSTRUCTIONS,
       prompt: formatIssue(issue),
       output: Output.object({ schema: classificationSchema }),
       maxRetries: 1,

@@ -1,7 +1,7 @@
 import "server-only";
 import { generateText } from "ai";
 import { primaryModel } from "./model";
-import { ASSISTANT_SYSTEM_PROMPT } from "@/lib/prompt/instruction";
+import { SUMMARISE_INSTRUCTIONS } from "./prompt/summarise";
 import { Result } from "@/lib/result";
 import { formatIssue } from "./format-issue";
 
@@ -13,7 +13,7 @@ export async function summariseIssue(issue: {
     const generate = await generateText({
       prompt: formatIssue(issue),
       model: primaryModel,
-      instructions: ASSISTANT_SYSTEM_PROMPT,
+      instructions: SUMMARISE_INSTRUCTIONS,
       maxRetries: 1,
       timeout: 15_000,
     });

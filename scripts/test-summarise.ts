@@ -1,6 +1,5 @@
 import "server-only";
 import { summariseIssue } from "@/server/ai/summarise-issue";
-import { classifyIssue } from "@/server/ai/classify-issue";
 import { eq } from "drizzle-orm";
 import { issues } from "@/server/db/schema";
 import { db } from "@/server/db";
@@ -32,13 +31,13 @@ async function main() {
     throw new Error(`Issue  not found`);
   }
 
-  const r = await classifyIssue(issue);
+  const r = await summariseIssue(issue);
 
   if (!r.ok) {
     console.error("Summary failed:", r.error);
     process.exit(1);
   }
-  console.log(r.data.classification);
+  console.log(r.data.summary);
 }
 
 main().catch((error) => {
