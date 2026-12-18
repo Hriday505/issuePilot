@@ -13,7 +13,7 @@ export const classificationSchema = z.object({
       "bug: existing behavior fails or differs from expected behavior. " +
         "feature: requests new functionality or an enhancement. " +
         "question: asks for help, clarification, or usage guidance. " +
-        "documentation: reports missing, incorrect, or unclear documentation. " +
+        "docs: reports missing, incorrect, or unclear documentation. " +
         "other: none of these categories fit, or the intent is unclear.",
     ),
 

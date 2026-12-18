@@ -107,5 +107,6 @@ Check in this order and be direct, not polite-vague:
 
 ## Current status (I update this line as I progress)
 
-Phase 0 done except the import script. Phase 1, week 1: schema written (`repos`, `issues`),
-migration generated, not yet applied.
+Phase 1 (2026-12-18): import, summarise, classify and batch triage (`scripts/triage-issues.ts` →
+`issue_triage` table) done on branch `feat/issue-classification`. Only 2 real issues imported so far.
+Next: commit + PR into `develop`, then the dashboard, GitHub sign-in, chat (v0 deadline 21 Dec).

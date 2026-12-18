@@ -1,4 +1,5 @@
-// lib/prompts/assistant.ts
+import "server-only";
+
 export const SUMMARISE_INSTRUCTIONS = `
 
 You summarize GitHub issues for busy maintainers reading a dashboard.

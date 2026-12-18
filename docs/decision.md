@@ -70,11 +70,16 @@ Why: Anyone who clones the repo (or CI) knows which variables to set, without re
 What: `fetchWithRetry` calls the GitHub API without a token or custom headers for now.
 Why: I'm only importing one issue at a time, so the 60 requests/hour unauthenticated limit is enough. **Must add before Phase 1 bulk import** (the token gives 5,000/hour).
 
-### 2026-12-10 — AI enever ead the db
+---
 
-"AI task functions take data as input and return Result; they never read the DB. Why: reusable in scripts, Inngest jobs (v1) and evals (v2)."
+## Phase 1 — week 2
 
-## Issue classifier v0
+### 2026-12-10 — AI functions never read the database
+
+What: AI task functions take data as input and return a `Result`; they never read or write the DB.
+Why: The same function can be reused in scripts, Inngest jobs (v1) and evals (v2).
+
+### Issue classifier v0
 
 - needsMoreInfo measures triage readiness, not summarizability.
 - Evaluate missing information according to the issue category.
@@ -82,27 +87,25 @@ Why: I'm only importing one issue at a time, so the 60 requests/hour unauthentic
 - Defer a missingInformation list until the UI supports showing it.
 - Define categories directly in the schema descriptions.
 - Omit a reasoning field because v0 has no UI requirement for it.
-- Use object to reject unexpected output fields.
+- Use `z.object`, not `z.strictObject`: an unexpected extra field is dropped instead of failing the whole answer.
 - Zod validates structure; it does not guarantee correct classification.
 
-## the 7 questions
+### 2026-12-16 — Separate `issue_triage` table, one row per (issue, prompt version)
 
-1 why : the user wnat to check the category, tyep and summery of a perticuler github issue they are facing so they will not run any script they will click any button from interface and it will show them
+What: AI results live in their own table linked to `issues` by a foreign key, with a unique index on `(issue_id, version)`.
+Why: `issues.labels` stays the real GitHub labels (ground truth for v2 evals), and keeping one row per version lets me compare prompt versions later.
 
-2. in-> out : we will store the fetch github repo issues and store it on database (In)
-   and Model will made category, label, summerization fro each issue using the classification zod and instruction and save it on a table .
+### 2026-12-16 — Save all-or-nothing
 
-3. we will create a new table name issue_triage linked to issues
+What: The triage row is saved only when both the summary and the classification succeed; `summary` is `NOT NULL`.
+Why: No half-filled rows to handle in the dashboard; a failed issue simply has no row and is retried on the next run.
 
-4.                     scripts/triage-issues.ts   (the boss)
-                   │
-5. read ───────┼──► issues table: "give me 5 issues with no triage yet"
-   │
-6. for EACH issue, one at a time:
-   ├──► summariseIssue(title, body) ──► Gemini
-   │ wait 6 sec
-   ├──► classifyIssue(title, body) ──► Gemini
-   │ wait 6 sec
-7. save ───────┼──► issue_triage table
-   │
-8. print ───────┴──► "✓ #12" or "✗ #13: <error>"
+### 2026-12-18 — Version check goes in the JOIN's `ON`, not in `WHERE`
+
+What: The "not triaged yet" query uses `issues LEFT JOIN issue_triage ON (same issue AND version = TRIAGE_VERSION) WHERE triage.id IS NULL`.
+Why: In `ON`, bumping `TRIAGE_VERSION` to `v2` makes every issue eligible again; in `WHERE`, the old `v1` row would be matched first and the issue would never be re-triaged.
+
+### 2026-12-18 — Batch triage: sequential, 6 s pause, default limit 5
+
+What: The script handles one issue at a time, waits 6 s after each Gemini call, and processes 5 issues unless told otherwise.
+Why: The Gemini free tier allows about 10 calls per minute; a small default limit caps the cost of a mistake at 10 calls.
