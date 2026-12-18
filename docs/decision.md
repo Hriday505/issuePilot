@@ -85,6 +85,24 @@ Why: I'm only importing one issue at a time, so the 60 requests/hour unauthentic
 - Use object to reject unexpected output fields.
 - Zod validates structure; it does not guarantee correct classification.
 
+## the 7 questions
 
+1 why : the user wnat to check the category, tyep and summery of a perticuler github issue they are facing so they will not run any script they will click any button from interface and it will show them
 
+2. in-> out : we will store the fetch github repo issues and store it on database (In)
+   and Model will made category, label, summerization fro each issue using the classification zod and instruction and save it on a table .
 
+3. we will create a new table name issue_triage linked to issues
+
+4.                     scripts/triage-issues.ts   (the boss)
+                   │
+5. read ───────┼──► issues table: "give me 5 issues with no triage yet"
+   │
+6. for EACH issue, one at a time:
+   ├──► summariseIssue(title, body) ──► Gemini
+   │ wait 6 sec
+   ├──► classifyIssue(title, body) ──► Gemini
+   │ wait 6 sec
+7. save ───────┼──► issue_triage table
+   │
+8. print ───────┴──► "✓ #12" or "✗ #13: <error>"

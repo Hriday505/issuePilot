@@ -55,13 +55,13 @@ Data goes **down** as function arguments; answers come **up** as a `Result`. Onl
 
 ## Files
 
-| File                          | Job                                                                                         |
-| ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `server/ai/classify-issue.ts` | Zod schema, `Classification` type, and `classifyIssue()`                                    |
-| `server/ai/format-issue.ts`   | `formatIssue()`: turns an issue into tagged prompt text; shared with the summariser         |
-| `server/ai/model.ts`          | Configures the Gemini provider from `env` and exports `primaryModel` + `PRIMARY_MODEL_ID`   |
-| `lib/result.ts`               | The `Result<T>` type used for every expected failure                                        |
-| `scripts/test-classify.ts`    | _(to do)_ Manual test: classify one issue by database id and print the result               |
+| File                          | Job                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------- |
+| `server/ai/classify-issue.ts` | Zod schema, `Classification` type, and `classifyIssue()`                                  |
+| `server/ai/format-issue.ts`   | `formatIssue()`: turns an issue into tagged prompt text; shared with the summariser       |
+| `server/ai/model.ts`          | Configures the Gemini provider from `env` and exports `primaryModel` + `PRIMARY_MODEL_ID` |
+| `lib/result.ts`               | The `Result<T>` type used for every expected failure                                      |
+| `scripts/test-classify.ts`    | _(to do)_ Manual test: classify one issue by database id and print the result             |
 
 ## How to test it
 
