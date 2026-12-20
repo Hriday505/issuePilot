@@ -4,11 +4,11 @@ import { classifyIssue } from "@/server/ai/classify-issue";
 import { summariseIssue } from "@/server/ai/summarise-issue";
 import { issues, issueTriage } from "@/server/db/schema";
 import { eq, isNull, and } from "drizzle-orm";
+import { TRIAGE_VERSION } from "@/server/ai/triage-version";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const DEFAULT_LIMIT = 5;
-const TRIAGE_VERSION = "v1";
 
 async function main() {
   const arg = process.argv[2];
