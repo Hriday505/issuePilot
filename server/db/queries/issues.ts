@@ -6,10 +6,11 @@ import { TRIAGE_VERSION } from "@/server/ai/triage-version";
 import { IssueRow } from "@/components/issues/types";
 import { IssueFilters } from "@/lib/issue-filters";
 
+
+
 export async function getIssues(filters: IssueFilters): Promise<IssueRow[]> {
 
-  
-  
+
   const rows = await db
     .select({
       number: issues.number,
@@ -26,6 +27,7 @@ export async function getIssues(filters: IssueFilters): Promise<IssueRow[]> {
       },
     })
     .from(issues)
+    
     .leftJoin(
       issueTriage,
       and(
@@ -51,4 +53,6 @@ export async function getIssues(filters: IssueFilters): Promise<IssueRow[]> {
     ...row,
     githubCreatedAt: row.githubCreatedAt?.toISOString() ?? null,
   }));
+
+
 }

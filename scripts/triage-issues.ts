@@ -11,6 +11,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const DEFAULT_LIMIT = 5;
 
 async function main() {
+  
   const arg = process.argv[2];
 
   const limit = arg === undefined ? DEFAULT_LIMIT : Number(arg);

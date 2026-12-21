@@ -7,6 +7,8 @@ import { issueFiltersSchema } from "@/lib/issue-filters";
 type Props = Pick<PageProps<"/issues">, "searchParams">;
 
 async function IssueList({ searchParams }: Props) {
+
+
   const filters = issueFiltersSchema.parse(await searchParams);
 
   const issues = await getIssues(filters);
@@ -14,6 +16,7 @@ async function IssueList({ searchParams }: Props) {
 }
 
 async function CurrentFilters({ searchParams }: Props) {
+  
   const filters = issueFiltersSchema.parse(await searchParams);
   return (
     <IssueFilters
@@ -36,8 +39,8 @@ export default function IssuePage({ searchParams }: Props) {
 
         <div className="mt-8">
           <Suspense
-            fallback={<p className="text-center text-black">Loading issues</p>}
-          >
+
+            fallback={<p className="text-center text-black">Loading issues</p>}>
             <IssueList searchParams={searchParams}></IssueList>
           </Suspense>
         </div>
