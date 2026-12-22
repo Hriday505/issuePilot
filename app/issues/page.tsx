@@ -16,7 +16,8 @@ async function IssueList({ searchParams }: Props) {
 }
 
 async function CurrentFilters({ searchParams }: Props) {
-  
+
+
   const filters = issueFiltersSchema.parse(await searchParams);
   return (
     <IssueFilters
@@ -25,13 +26,17 @@ async function CurrentFilters({ searchParams }: Props) {
       needsInfo={filters.needsInfo}
     />
   );
+
+
 }
 
 export default function IssuePage({ searchParams }: Props) {
+
   return (
     <main>
+
       <div className="h-[100vh] w-full bg-white p-3">
-        <h1 className="p-2 font-serif text-3xl text-black">Issues</h1>
+        <h1 className="p-2 font-serif text-3xl text-black">IssuesPilot</h1>
 
       <Suspense fallback={<p>Loading filters…</p>}>
   <CurrentFilters searchParams={searchParams} />
