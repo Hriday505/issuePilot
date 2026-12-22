@@ -147,8 +147,9 @@ get their own section here when I start them.
 ### Track A: v0 dashboard (current product work, branch `feat/dashboard`)
 
 1. List page `/issues` with real data and filters — done
-2. `app/issues/error.tsx` — written, test pending (Wi-Fi off → message → Try again)
-3. `app/issues/loading.tsx` — skeleton while the query runs
+2. `app/issues/error.tsx` — done (tested with Wi-Fi off)
+3. Table skeleton as the `<Suspense>` fallback (`components/issues/issues-table-skeleton.tsx`) — done
+   (`loading.tsx` not needed on `/issues`; use it on the detail page)
 4. Detail page `/issues/[number]`: `getIssueByNumber()` query, page, `not-found.tsx`
 5. Bulk import: GitHub token header + pagination (DB has only 2 issues)
 6. PR `feat/dashboard` → `develop`
@@ -179,5 +180,5 @@ merges, regex splits, special tokens, and tokenization quirks.
 ## Current status (I update this line as I progress)
 
 Phase 1 (2026-12-22): triage merged into `develop` (PR #1). Dashboard list page with filters done
-on `feat/dashboard`; next is Track A step 2/3 (error + loading), then the detail page. Episode 2
+on `feat/dashboard`, plus error page and table skeleton; next is Track A step 4 (detail page). Episode 2
 (Tokens) not started. v0 deadline (21 Dec) passed; new date not decided yet.
