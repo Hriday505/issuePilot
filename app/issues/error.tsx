@@ -15,7 +15,7 @@ export default function IssuesError({error,retry,}: { error: unknown; retry: () 
     <main className="min-h-screen bg-white p-6">
       <div className="mx-auto max-w-md rounded-lg border border-gray-200 p-6 text-center">
         <h2 className="text-lg font-semibold text-gray-900">
-          Couldn't load issues
+          Could not load issues
         </h2>
         <p className="mt-2 text-sm text-gray-600">
           Something went wrong while loading this page. Please try again.

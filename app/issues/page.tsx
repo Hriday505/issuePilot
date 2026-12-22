@@ -3,6 +3,7 @@ import { IssueFilters } from "@/components/issues/issue-filters";
 import { getIssues } from "@/server/db/queries/issues";
 import { Suspense } from "react";
 import { issueFiltersSchema } from "@/lib/issue-filters";
+import { IssuesTableSkeleton } from "@/components/issues/issues-table-skeleton";
 
 type Props = Pick<PageProps<"/issues">, "searchParams">;
 
@@ -45,7 +46,7 @@ export default function IssuePage({ searchParams }: Props) {
         <div className="mt-8">
           <Suspense
 
-            fallback={<p className="text-center text-black">Loading issues</p>}>
+            fallback={<IssuesTableSkeleton  rows={6} />}>
             <IssueList searchParams={searchParams}></IssueList>
           </Suspense>
         </div>
