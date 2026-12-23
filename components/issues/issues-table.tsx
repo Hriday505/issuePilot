@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CategoryBadge } from "./category-badge";
 import type { IssueRow } from "./types";
 
+
 const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeZone: "UTC",
@@ -120,7 +121,7 @@ export function IssuesTable({ issues }: { issues: IssueRow[] }) {
                     "—"
                   )}
                 </td>
-              </tr>
+              </tr> 
             ))}
           </tbody>
         </table>

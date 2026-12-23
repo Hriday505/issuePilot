@@ -2,10 +2,10 @@ import Link from "next/link";
 import { CategoryBadge } from "./category-badge";
 import type { IssueDetail } from "./types";
 
-const LINK =
-  "rounded text-sm font-medium text-indigo-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600";
+const LINK = "rounded text-sm font-medium text-indigo-700 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600";
 
 export function IssueDetailView({ issue }: { issue: IssueDetail }) {
+
   const { triage } = issue;
 
   return (
@@ -13,8 +13,9 @@ export function IssueDetailView({ issue }: { issue: IssueDetail }) {
       <Link href="/issues" className={`${LINK} self-start`}>
         ← Back to issues
       </Link>
-
+    
       <header className="flex flex-col gap-3">
+        
         <h1 className="text-2xl font-semibold break-words text-gray-900">
           <span className="font-normal text-gray-500">#{issue.number}</span>{" "}
           {issue.title}

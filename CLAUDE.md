@@ -117,6 +117,17 @@ The goal is that I understand and can explain every line I ship, not that the fe
 6. Keep explanations short and informal. No walls of text.
 7. After each step, append to `docs/learning-log.md`: date, episode, step, one line on what I
    learned (in my words), and any number measured.
+8. **Break it:** after each feature works, try to break or abuse it before committing: bad and
+   weird input, huge input, prompt injection, missing auth, double clicks / duplicate requests,
+   cost abuse. I predict what happens first, then we try it (manually or with a small script).
+   Every hole found is fixed or written down in `docs/decision.md` as a known limit.
+   Only try this against my own local app and my own data, never someone else's system.
+9. **Docs map** (where each thing gets written):
+   - Every step → one row in `docs/learning-log.md`
+   - Every design choice → What/Why entry in `docs/decision.md`
+   - Every finished feature → `docs/features/<name>.md` (copy `docs/features/_template.md`)
+   - Moving to a new step → the "Current status" line in this file
+   - A measured result worth showing → README
 
 ### Facts to keep straight
 

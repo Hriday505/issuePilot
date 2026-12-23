@@ -7,7 +7,7 @@ export function IssuesTableSkeleton({rows=5}:{rows ?: number}){
     return (
 
 
-           <div className="w-full overflow-hidden rounded-lg border border-gray-200 " role="status">
+           <div className="w-full h-screen overflow-hidden rounded-lg border border-gray-200 " role="status">
               
               <span className="sr-only">Loading issues…</span>
 
