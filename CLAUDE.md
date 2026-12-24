@@ -95,6 +95,51 @@ Check in this order and be direct, not polite-vague:
 - When I make a design choice, remind me to add 2 lines to `docs/decision.md` (what and why).
 - If something I say is wrong, correct it clearly. Don't agree just to be nice.
 
+### Learning mode: how every step runs
+
+The goal is that I understand and can explain every line I ship, not that the feature gets written fast.
+
+1. Work one step at a time. Never start the next step until I say "next".
+2. Every step has four parts:
+   - **Concept:** 2–4 short sentences in plain English, with a web-dev analogy, tied to the video
+     or lesson I just did.
+   - **Task:** exactly what to build, in which file, and how it will be tested.
+   - **I write it:** give hints, function signatures and pointers, not the solution. Show full code
+     only if I type "show me", or after two failed attempts. **Exception:** this never applies to the
+     hand-code topics above; for those I get a smaller hint instead.
+   - **Review:** run it, read my code, point out bugs, edge cases and naming, and explain why each
+     fix matters.
+3. End every step with one check question I answer in my own words. If my answer is wrong or
+   clearly copied, correct it kindly and ask me to try again.
+4. Every step should produce a number where possible (tokens, cost, latency, accuracy). Print it,
+   then record it.
+5. Stay inside the step's files. Don't refactor unrelated code. Ask before installing a package.
+6. Keep explanations short and informal. No walls of text.
+7. After each step, append to `docs/learning-log.md`: date, episode, step, one line on what I
+   learned (in my words), and any number measured.
+8. **Break it:** after each feature works, try to break or abuse it before committing: bad and
+   weird input, huge input, prompt injection, missing auth, double clicks / duplicate requests,
+   cost abuse. I predict what happens first, then we try it (manually or with a small script).
+   Every hole found is fixed or written down in `docs/decision.md` as a known limit.
+   Only try this against my own local app and my own data, never someone else's system.
+9. **Docs map** (where each thing gets written):
+   - Every step → one row in `docs/learning-log.md`
+   - Every design choice → What/Why entry in `docs/decision.md`
+   - Every finished feature → `docs/features/<name>.md` (copy `docs/features/_template.md`)
+   - Moving to a new step → the "Current status" line in this file
+   - A measured result worth showing → README
+
+### Facts to keep straight
+
+- Log and bill from the provider's reported usage (`result.usage.inputTokens` and
+  `result.usage.outputTokens` in the AI SDK), not from our own counts.
+- `js-tiktoken` counts are exact only for OpenAI models. For other providers (Gemini), treat them
+  as estimates.
+- Tokens are not characters. Code, JSON punctuation, whitespace and non-English text (Bengali,
+  Hindi) cost more tokens per character.
+- In the newest AI SDK, `generateObject` is deprecated in favour of `generateText` with an `output`
+  setting. Follow whichever version the repo already uses (it uses `generateText` + `Output.object`).
+
 ## Guardrails
 
 - Ask before running anything destructive (dropping tables, `git push --force`, deleting files,
@@ -105,8 +150,46 @@ Check in this order and be direct, not polite-vague:
 - Prefer the official docs (ai-sdk.dev, orm.drizzle.team, nextjs.org, docs.github.com,
   neon.com/docs) over memory; APIs change. If unsure about a current API, say so.
 
+## Learning plan
+
+Two tracks run side by side: the product (v0 dashboard) and the learning episodes. Later episodes
+get their own section here when I start them.
+
+### Track A: v0 dashboard (current product work, branch `feat/dashboard`)
+
+1. List page `/issues` with real data and filters — done
+2. `app/issues/error.tsx` — done (tested with Wi-Fi off)
+3. Table skeleton as the `<Suspense>` fallback (`components/issues/issues-table-skeleton.tsx`) — done
+   (`loading.tsx` not needed on `/issues`; use it on the detail page)
+4. Detail page `/issues/[number]`: `getIssueByNumber()` query, page, `not-found.tsx`
+5. Bulk import: GitHub token header + pagination (DB has only 2 issues)
+6. PR `feat/dashboard` → `develop`
+7. Then: GitHub sign-in, chat with tool calling (rest of v0)
+
+### Episode 2: Tokens (current)
+
+Context: I'm watching Karpathy's "Let's build the GPT Tokenizer" in chunks: UTF-8 bytes, BPE
+merges, regex splits, special tokens, and tokenization quirks.
+
+1. **Token report:** `scripts/token-report.ts`. Load 20 issues from Neon, build the real classify
+   prompt for each, count tokens, print the average and the max. This is the "before" number.
+2. **`ai_calls` table:** Drizzle schema plus migration with issue id, task (`classify` or
+   `summarise`), model, input tokens, output tokens, cost in USD, latency in ms, and created at.
+3. **`tracked()` wrapper:** times a model call, reads `result.usage`, computes cost from a price
+   table I fill in from the provider's pricing page, and inserts a row. Wire it into classify and
+   summarise.
+4. **`cleanIssueBody()`:** strip HTML comments, images and badges, `<details>` log blocks, long URLs
+   (keep the domain), and extra blank lines. Add tests using real issue bodies.
+5. **Format test:** the same issue data as JSON vs plain `key: value` lines. Count tokens for each
+   and keep the cheaper format if label quality holds.
+6. **Token cap:** truncate the cleaned body by tokens, not characters.
+7. **Before and after:** run classify on the same 20 issues with raw and cleaned bodies. Compare
+   average input tokens from `ai_calls` and eyeball the labels. Write the result as one line in the
+   README under "Token budget", for example: "Cut average input tokens per issue from X to Y
+   (minus Z%)".
+
 ## Current status (I update this line as I progress)
 
-Phase 1 (2026-12-18): import, summarise, classify and batch triage (`scripts/triage-issues.ts` →
-`issue_triage` table) done on branch `feat/issue-classification`. Only 2 real issues imported so far.
-Next: commit + PR into `develop`, then the dashboard, GitHub sign-in, chat (v0 deadline 21 Dec).
+Phase 1 (2026-12-22): triage merged into `develop` (PR #1). Dashboard list page with filters done
+on `feat/dashboard`, plus error page and table skeleton; next is Track A step 4 (detail page). Episode 2
+(Tokens) not started. v0 deadline (21 Dec) passed; new date not decided yet.

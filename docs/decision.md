@@ -109,3 +109,22 @@ Why: In `ON`, bumping `TRIAGE_VERSION` to `v2` makes every issue eligible again;
 
 What: The script handles one issue at a time, waits 6 s after each Gemini call, and processes 5 issues unless told otherwise.
 Why: The Gemini free tier allows about 10 calls per minute; a small default limit caps the cost of a mistake at 10 calls.
+
+---
+
+## Phase 1 — dashboard
+
+### 2026-12-22 — Three layers: `app/`, `components/`, `server/`
+
+What: `app/` holds thin routes, `components/` only displays data it receives as props, and `server/` (with `import "server-only"`) is the only place that touches the database.
+Why: DB code and secrets can never end up in the browser bundle; if a client component imports from `server/`, the build fails.
+
+### 2026-12-22 — Filters live in the URL, checked with Zod `.catch()`
+
+What: `/issues?state=…&category=…&needsInfo=true`, parsed by `lib/issue-filters.ts`; a missing or invalid value falls back to its default.
+Why: A shared link keeps its filters, and a bad URL shows the default list instead of crashing the page.
+
+### 2026-12-22 — Hide error details from users
+
+What: `app/issues/error.tsx` shows a calm message and a "Try again" button; the real error only goes to `console.error`.
+Why: Raw errors can contain SQL queries, table names or file paths that help an attacker, and the user can't act on them anyway.
